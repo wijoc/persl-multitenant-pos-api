@@ -1,0 +1,24 @@
+{% extends 'superadmin/layouts/auth_layout.html.twig' %}
+
+{% block title %} Hello Login!{% endblock %}
+
+{% block body %}
+
+<div class="bg-red-200">
+  <div class="h-fit rounded-md border-1 border-black px-3 py-2 flex flex-col gap-2">
+    <div class="flex flex-row gap-5">
+      <label class="font-bold w-4/12" for="input-username">Username</label>
+      <input class="w-8/12" id="input-username" name="inputUsername" placeholder="Username or email" />
+    </div> */
+    <div class="flex flex-row gap-5">
+      <label class="font-bold w-4/12" for="input-password">Password</label>
+      <input class="w-8/12" id="input-password" name="inputPassword" placeholder="Password" />
+    </div>
+    <div class="flex flex-row justify-end items-center">
+      <button type="submit" class="bg-blue-300 px-3 py-2 rounded-sm border-1 border-gray-300">Sign In</button>
+      <button type="submit" class="btn">Test</button>
+    </div>
+  </div>
+</div>
+
+{% endblock %}
