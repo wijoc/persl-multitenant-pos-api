@@ -4,20 +4,18 @@
 
 {% block body %}
 
-<div class="bg-red-200">
-  <div class="h-fit rounded-md border-1 border-black px-3 py-2 flex flex-col gap-2">
-    <div class="flex flex-row gap-5">
-      <label class="font-bold w-4/12" for="input-username">Username</label>
-      <input class="w-8/12" id="input-username" name="inputUsername" placeholder="Username or email" />
-    </div> */
-    <div class="flex flex-row gap-5">
-      <label class="font-bold w-4/12" for="input-password">Password</label>
-      <input class="w-8/12" id="input-password" name="inputPassword" placeholder="Password" />
-    </div>
-    <div class="flex flex-row justify-end items-center">
-      <button type="submit" class="bg-blue-300 px-3 py-2 rounded-sm border-1 border-gray-300">Sign In</button>
-      <button type="submit" class="btn">Test</button>
-    </div>
+<div class="h-fit rounded-md border-1 border-black px-5 py-5 flex flex-col gap-2 bg-white">
+  <h3 class="text-center font-extrabold mb-3">Login</h3>
+  <div class="flex flex-row">
+    <label class="font-bold flex flex-col justify-center w-[30%]" for="input-username">Username</label>
+    <input class="w-[70%] border-1 border-solid border-black rounded-sm px-3 py-2" id="input-username" name="inputUsername" placeholder="Username or email" />
+  </div>
+  <div class="flex flex-row">
+    <label class="font-bold flex flex-col justify-center w-[30%]" for="input-password">Password</label>
+    <input class="w-[70%] border-1 border-solid border-black rounded-sm px-3 py-2" id="input-password" name="inputPassword" placeholder="Password" />
+  </div>
+  <div class="flex flex-row gap-2 justify-end items-center mt-4">
+    <button type="submit" class="px-3 py-2 rounded-sm border-1 border-gray-300 bg-blue-600 text-white hover:bg-blue-800">Sign In</button>
   </div>
 </div>
 
