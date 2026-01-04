@@ -1,0 +1,12 @@
+{% set variants = {
+    primary: 'btn-primary',
+    danger: 'btn-danger',
+    success: 'btn-success',
+    warning: 'btn-warning'
+} %}
+
+<button
+    class="px-4 py-2 rounded text-white
+           {{ variants[variant] | default('btn-primary') }}">
+    {{ label }}
+</button>

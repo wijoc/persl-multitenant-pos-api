@@ -8,5 +8,4 @@ use Symfony\Component\Routing\Attribute\Route;
 
 abstract class BaseController extends AbstractController
 {
-    abstract function handleError(Mixed $error);
 }
