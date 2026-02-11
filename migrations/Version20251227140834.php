@@ -113,11 +113,11 @@ final class Version20251227140834 extends AbstractMigration
         $this->addSql('CREATE TABLE role (id SERIAL NOT NULL, uid UUID NOT NULL, name VARCHAR(50) NOT NULL, description TEXT DEFAULT NULL, created_at TIMESTAMP(0) WITH TIME ZONE DEFAULT CURRENT_TIMESTAMP NOT NULL, updated_at TIMESTAMP(0) WITH TIME ZONE DEFAULT NULL, is_deleted BOOLEAN DEFAULT false, deleted_at TIMESTAMP(0) WITH TIME ZONE DEFAULT NULL, PRIMARY KEY(id))');
         $this->addSql('CREATE UNIQUE INDEX UNIQ_57698A6A539B0606 ON role (uid)');
         $this->addSql('COMMENT ON COLUMN role.uid IS \'(DC2Type:uuid)\'');
-        $this->addSql('CREATE TABLE role_permission_relationship (id SERIAL NOT NULL, role_id UUID NOT NULL, permission_id UUID NOT NULL, PRIMARY KEY(id))');
-        $this->addSql('CREATE INDEX IDX_2D0B0420D60322AC ON role_permission_relationship (role_id)');
-        $this->addSql('CREATE INDEX IDX_2D0B0420FED90CCA ON role_permission_relationship (permission_id)');
-        $this->addSql('COMMENT ON COLUMN role_permission_relationship.role_id IS \'(DC2Type:uuid)\'');
-        $this->addSql('COMMENT ON COLUMN role_permission_relationship.permission_id IS \'(DC2Type:uuid)\'');
+        $this->addSql('CREATE TABLE role_permission_relations (id SERIAL NOT NULL, role_id UUID NOT NULL, permission_id UUID NOT NULL, PRIMARY KEY(id))');
+        $this->addSql('CREATE INDEX IDX_2D0B0420D60322AC ON role_permission_relations (role_id)');
+        $this->addSql('CREATE INDEX IDX_2D0B0420FED90CCA ON role_permission_relations (permission_id)');
+        $this->addSql('COMMENT ON COLUMN role_permission_relations.role_id IS \'(DC2Type:uuid)\'');
+        $this->addSql('COMMENT ON COLUMN role_permission_relations.permission_id IS \'(DC2Type:uuid)\'');
         $this->addSql('CREATE TABLE shop (id SERIAL NOT NULL, logo_id UUID DEFAULT NULL, owner_id UUID NOT NULL, uid UUID NOT NULL, name VARCHAR(50) NOT NULL, slug VARCHAR(255) NOT NULL, province_code VARCHAR(255) NOT NULL, province_name VARCHAR(255) NOT NULL, city_code VARCHAR(255) NOT NULL, city_name VARCHAR(255) NOT NULL, description TEXT DEFAULT NULL, created_at TIMESTAMP(0) WITH TIME ZONE DEFAULT CURRENT_TIMESTAMP NOT NULL, updated_at TIMESTAMP(0) WITH TIME ZONE DEFAULT NULL, is_deleted BOOLEAN DEFAULT false, deleted_at TIMESTAMP(0) WITH TIME ZONE DEFAULT NULL, PRIMARY KEY(id))');
         $this->addSql('CREATE UNIQUE INDEX UNIQ_AC6A4CA2539B0606 ON shop (uid)');
         $this->addSql('CREATE UNIQUE INDEX UNIQ_AC6A4CA2F98F144A ON shop (logo_id)');
@@ -164,8 +164,8 @@ final class Version20251227140834 extends AbstractMigration
         $this->addSql('ALTER TABLE product_category ADD CONSTRAINT FK_CDFC73564D16C4DD FOREIGN KEY (shop_id) REFERENCES shop (uid) NOT DEFERRABLE INITIALLY IMMEDIATE');
         $this->addSql('ALTER TABLE product_category_relation ADD CONSTRAINT FK_6176F1614584665A FOREIGN KEY (product_id) REFERENCES product (uid) NOT DEFERRABLE INITIALLY IMMEDIATE');
         $this->addSql('ALTER TABLE product_category_relation ADD CONSTRAINT FK_6176F16112469DE2 FOREIGN KEY (category_id) REFERENCES product_category (uid) NOT DEFERRABLE INITIALLY IMMEDIATE');
-        $this->addSql('ALTER TABLE role_permission_relationship ADD CONSTRAINT FK_2D0B0420D60322AC FOREIGN KEY (role_id) REFERENCES role (uid) NOT DEFERRABLE INITIALLY IMMEDIATE');
-        $this->addSql('ALTER TABLE role_permission_relationship ADD CONSTRAINT FK_2D0B0420FED90CCA FOREIGN KEY (permission_id) REFERENCES permission (uid) NOT DEFERRABLE INITIALLY IMMEDIATE');
+        $this->addSql('ALTER TABLE role_permission_relations ADD CONSTRAINT FK_2D0B0420D60322AC FOREIGN KEY (role_id) REFERENCES role (uid) NOT DEFERRABLE INITIALLY IMMEDIATE');
+        $this->addSql('ALTER TABLE role_permission_relations ADD CONSTRAINT FK_2D0B0420FED90CCA FOREIGN KEY (permission_id) REFERENCES permission (uid) NOT DEFERRABLE INITIALLY IMMEDIATE');
         $this->addSql('ALTER TABLE shop ADD CONSTRAINT FK_AC6A4CA2F98F144A FOREIGN KEY (logo_id) REFERENCES shop (uid) NOT DEFERRABLE INITIALLY IMMEDIATE');
         $this->addSql('ALTER TABLE shop ADD CONSTRAINT FK_AC6A4CA27E3C61F9 FOREIGN KEY (owner_id) REFERENCES "users" (uid) NOT DEFERRABLE INITIALLY IMMEDIATE');
         $this->addSql('ALTER TABLE shop_setting ADD CONSTRAINT FK_9C47F8B24D16C4DD FOREIGN KEY (shop_id) REFERENCES shop (uid) NOT DEFERRABLE INITIALLY IMMEDIATE');
@@ -200,8 +200,8 @@ final class Version20251227140834 extends AbstractMigration
         $this->addSql('ALTER TABLE product_category DROP CONSTRAINT FK_CDFC73564D16C4DD');
         $this->addSql('ALTER TABLE product_category_relation DROP CONSTRAINT FK_6176F1614584665A');
         $this->addSql('ALTER TABLE product_category_relation DROP CONSTRAINT FK_6176F16112469DE2');
-        $this->addSql('ALTER TABLE role_permission_relationship DROP CONSTRAINT FK_2D0B0420D60322AC');
-        $this->addSql('ALTER TABLE role_permission_relationship DROP CONSTRAINT FK_2D0B0420FED90CCA');
+        $this->addSql('ALTER TABLE role_permission_relations DROP CONSTRAINT FK_2D0B0420D60322AC');
+        $this->addSql('ALTER TABLE role_permission_relations DROP CONSTRAINT FK_2D0B0420FED90CCA');
         $this->addSql('ALTER TABLE shop DROP CONSTRAINT FK_AC6A4CA2F98F144A');
         $this->addSql('ALTER TABLE shop DROP CONSTRAINT FK_AC6A4CA27E3C61F9');
         $this->addSql('ALTER TABLE shop_setting DROP CONSTRAINT FK_9C47F8B24D16C4DD');
@@ -227,7 +227,7 @@ final class Version20251227140834 extends AbstractMigration
         $this->addSql('DROP TABLE product_meta');
         $this->addSql('DROP TABLE product_variant');
         $this->addSql('DROP TABLE role');
-        $this->addSql('DROP TABLE role_permission_relationship');
+        $this->addSql('DROP TABLE role_permission_relations');
         $this->addSql('DROP TABLE shop');
         $this->addSql('DROP TABLE shop_setting');
         $this->addSql('DROP TABLE user_detail');

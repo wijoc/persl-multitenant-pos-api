@@ -2,22 +2,22 @@
 
 namespace App\Repository;
 
-use App\Entity\RolePermissionRelationship;
+use App\Entity\RolePermissionRelations;
 use Doctrine\Bundle\DoctrineBundle\Repository\ServiceEntityRepository;
 use Doctrine\Persistence\ManagerRegistry;
 
 /**
- * @extends ServiceEntityRepository<RolePermissionRelationship>
+ * @extends ServiceEntityRepository<RolePermissionRelations>
  */
-class RolePermissionRelationshipRepository extends ServiceEntityRepository
+class RolePermissionRelationsRepository extends ServiceEntityRepository
 {
     public function __construct(ManagerRegistry $registry)
     {
-        parent::__construct($registry, RolePermissionRelationship::class);
+        parent::__construct($registry, RolePermissionRelations::class);
     }
 
 //    /**
-//     * @return RolePermissionRelationship[] Returns an array of RolePermissionRelationship objects
+//     * @return RolePermissionRelations[] Returns an array of RolePermissionRelations objects
 //     */
 //    public function findByExampleField($value): array
 //    {
@@ -31,7 +31,7 @@ class RolePermissionRelationshipRepository extends ServiceEntityRepository
 //        ;
 //    }
 
-//    public function findOneBySomeField($value): ?RolePermissionRelationship
+//    public function findOneBySomeField($value): ?RolePermissionRelations
 //    {
 //        return $this->createQueryBuilder('r')
 //            ->andWhere('r.exampleField = :val')

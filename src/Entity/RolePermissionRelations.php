@@ -2,12 +2,12 @@
 
 namespace App\Entity;
 
-use App\Repository\RolePermissionRelationshipRepository;
+use App\Repository\RolePermissionRelationsRepository;
 use Doctrine\ORM\Mapping as ORM;
 use Symfony\Component\Uid\Uuid;
 
-#[ORM\Entity(repositoryClass: RolePermissionRelationshipRepository::class)]
-class RolePermissionRelationship
+#[ORM\Entity(repositoryClass: RolePermissionRelationsRepository::class)]
+class RolePermissionRelations
 {
     #[ORM\Id]
     #[ORM\GeneratedValue]

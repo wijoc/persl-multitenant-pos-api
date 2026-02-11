@@ -38,7 +38,7 @@ class Role
     #[ORM\Column(name: 'deleted_at', type: 'datetimetz', nullable: true)]
     private ?DateTime $deleted_at = NULL;
 
-    #[ORM\OneToMany(mappedBy: 'role', targetEntity: RolePermissionRelationship::class)]
+    #[ORM\OneToMany(mappedBy: 'role', targetEntity: RolePermissionRelations::class)]
     private Collection $rolePermissions;
 
     public function getId(): ?int
