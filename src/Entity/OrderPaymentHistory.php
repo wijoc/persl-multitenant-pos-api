@@ -25,43 +25,40 @@ class OrderPaymentHistory
     private ?Order $order = null;
 
     #[ORM\Column(name: 'invoice_id', type: 'uuid', nullable: false, unique: true)]
-    private ?Uuid $invoice_id = null;
+    private ?Uuid $invoiceId = null;
 
     #[ORM\Column(name: 'invoice_status', type: 'string', length: 255, enumType: InvoiceStatusEnum::class)]
-    private ?string $invoice_status = null;
+    private ?string $invoiceStatus = null;
 
     #[ORM\OneToOne(inversedBy: 'payment_methods', targetEntity: PaymentMethod::class)]
     #[ORM\JoinColumn(name: 'payment_method_id', referencedColumnName: 'uid', nullable: false)]
-    private ?PaymentMethod $payment_method = null;
+    private ?PaymentMethod $paymentMethod = null;
 
     #[ORM\OneToOne(inversedBy: 'bank_accounts', targetEntity: BankAccount::class)]
     #[ORM\JoinColumn(name: 'bank_account_id', referencedColumnName: 'uid', nullable: false)]
-    private ?BankAccount $bank_account = null;
+    private ?BankAccount $bankAccount = null;
 
     #[ORM\OneToOne(inversedBy: 'ewallet_accounts', targetEntity: EWalletAccount::class)]
     #[ORM\JoinColumn(name: 'ewallet_account_id', referencedColumnName: 'uid', nullable: false)]
-    private ?EWalletAccount $ewallet_account = null;
+    private ?EWalletAccount $ewalletAccount = null;
 
     #[ORM\Column(name: 'is_refund', type: 'boolean', nullable: true, options: ['default' => false])]
-    private ?bool $is_refund = false;
+    private ?bool $isRefund = false;
 
     #[ORM\Column(name: 'paid', type: Types::DECIMAL, precision: 10, scale: 2, nullable: true, options: ['default' => 0])]
     private ?string $paid = null;
 
     #[ORM\Column(name: 'paid_at', type: 'datetimetz', nullable: false, options: ['default' => 'CURRENT_TIMESTAMP'])]
-    private ?DateTime $paid_at = NULL;
+    private ?DateTime $paidAt = NULL;
 
     #[ORM\Column(name: 'created_at', type: 'datetimetz', nullable: false, options: ['default' => 'CURRENT_TIMESTAMP'])]
-    private ?DateTime $created_at = NULL;
+    private ?DateTime $createdAt = NULL;
 
     #[ORM\Column(name: 'updated_at', type: 'datetimetz', nullable: true)]
-    private ?DateTime $updated_at = NULL;
-
-    #[ORM\Column(name: 'is_deleted', type: 'boolean', nullable: true, options: ['default' => false])]
-    private ?Bool $is_deleted = false;
+    private ?DateTime $updatedAt = NULL;
 
     #[ORM\Column(name: 'deleted_at', type: 'datetimetz', nullable: true)]
-    private ?DateTime $deleted_at = NULL;
+    private ?DateTime $deletedAt = NULL;
 
     public function getId(): ?int
     {
@@ -94,36 +91,36 @@ class OrderPaymentHistory
 
     public function getInvoiceId(): ?Uuid
     {
-        return $this->invoice_id;
+        return $this->invoiceId;
     }
 
     public function setInvoiceId(Uuid $invoiceId): static
     {
-        $this->invoice_id = $invoiceId;
+        $this->invoiceId = $invoiceId;
 
         return $this;
     }
 
     public function getInvoiceStatus(): ?string
     {
-        return $this->invoice_status;
+        return $this->invoiceStatus;
     }
 
     public function setInvoiceStatus(string $invoiceStatus): static
     {
-        $this->invoice_status = $invoiceStatus;
+        $this->invoiceStatus = $invoiceStatus;
 
         return $this;
     }
 
     public function isRefund(): ?bool
     {
-        return $this->is_refund;
+        return $this->isRefund;
     }
 
     public function setIsRefund(bool $isRefund): static
     {
-        $this->is_refund = $isRefund;
+        $this->isRefund = $isRefund;
 
         return $this;
     }
@@ -142,60 +139,48 @@ class OrderPaymentHistory
 
     public function getPaidAt(): ?\DateTime
     {
-        return $this->paid_at;
+        return $this->paidAt;
     }
 
     public function setPaidAt(\DateTime $paidAt): static
     {
-        $this->paid_at = $paidAt;
+        $this->paidAt = $paidAt;
 
         return $this;
     }
 
     public function getCreatedAt(): ?DateTime
     {
-        return $this->created_at;
+        return $this->createdAt;
     }
 
     public function setCreatedAt(DateTime $createdAt): static
     {
-        $this->created_at = $createdAt;
+        $this->createdAt = $createdAt;
 
         return $this;
     }
 
     public function getUpdatedAt(): ?DateTime
     {
-        return $this->updated_at;
+        return $this->updatedAt;
     }
 
     public function setUpdatedAt(?DateTime $updatedAt): static
     {
-        $this->updated_at = $updatedAt;
-
-        return $this;
-    }
-
-    public function getIsDeleted(): ?Bool
-    {
-        return $this->is_deleted;
-    }
-
-    public function setIsDeleted(Bool $isDeleted): static
-    {
-        $this->is_deleted = $isDeleted;
+        $this->updatedAt = $updatedAt;
 
         return $this;
     }
 
     public function getDeletedAt(): ?DateTime
     {
-        return $this->deleted_at;
+        return $this->deletedAt;
     }
 
     public function setDeletedAt(?DateTime $deletedAt): static
     {
-        $this->deleted_at = $deletedAt;
+        $this->deletedAt = $deletedAt;
 
         return $this;
     }

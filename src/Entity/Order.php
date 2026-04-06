@@ -31,28 +31,28 @@ class Order
     private ?User $customer = null;
 
     #[ORM\Column(name: 'shop_order_id', type: 'string', length: 255, unique: true, nullable: false)]
-    private ?string $shop_order_id = null;
+    private ?string $shopOrderId = null;
 
     #[ORM\Column(name: 'total_order', type: Types::DECIMAL, precision: 10, scale: 2, options: ['default' => '0'])]
-    private ?string $total_order = null;
+    private ?string $totalOrder = null;
 
     #[ORM\Column(name: 'total_paid', type: Types::DECIMAL, precision: 10, scale: 2, options: ['default' => '0'])]
-    private ?string $total_paid = null;
+    private ?string $totalPaid = null;
 
     // #[ORM\Column(name: 'payment_method_id', type: 'uuid', nullable: false)]
     // private ?Uuid $payment_method_id = null;
 
     #[ORM\Column(name: 'payment_status', type: 'string', length: 255, nullable: false, enumType: PaymentStatusEnum::class)]
-    private ?string $payment_status = null;
+    private ?string $paymentStatus = null;
 
     #[ORM\Column(name: 'order_status', type: 'string', length: 255, nullable: false, enumType: OrderStatusEnum::class)]
-    private ?string $order_status = null;
+    private ?string $orderStatus = null;
 
     #[ORM\Column(name: 'created_at', type: 'datetimetz', nullable: false, options: ['default' => 'CURRENT_TIMESTAMP'])]
-    private ?DateTime $created_at = NULL;
+    private ?DateTime $createdAt = NULL;
 
     #[ORM\Column(name: 'updated_at', type: 'datetimetz', nullable: true)]
-    private ?DateTime $updated_at = NULL;
+    private ?DateTime $updatedAt = NULL;
 
     public function getId(): ?int
     {
@@ -97,36 +97,36 @@ class Order
 
     public function getShopOrderId(): ?string
     {
-        return $this->shop_order_id;
+        return $this->shopOrderId;
     }
 
-    public function setShopOrderId(string $shop_order_id): static
+    public function setShopOrderId(string $shopOrderId): static
     {
-        $this->shop_order_id = $shop_order_id;
+        $this->shopOrderId = $shopOrderId;
 
         return $this;
     }
 
     public function getTotalOrder(): ?string
     {
-        return $this->total_order;
+        return $this->totalOrder;
     }
 
-    public function setTotalOrder(string $total_order): static
+    public function setTotalOrder(string $totalOrder): static
     {
-        $this->total_order = $total_order;
+        $this->totalOrder = $totalOrder;
 
         return $this;
     }
 
     public function getTotalPaid(): ?string
     {
-        return $this->total_paid;
+        return $this->totalPaid;
     }
 
-    public function setTotalPaid(string $total_paid): static
+    public function setTotalPaid(string $totalPaid): static
     {
-        $this->total_paid = $total_paid;
+        $this->totalPaid = $totalPaid;
 
         return $this;
     }
@@ -145,48 +145,48 @@ class Order
 
     public function getPaymentStatus(): ?string
     {
-        return $this->payment_status;
+        return $this->paymentStatus;
     }
 
-    public function setPaymentStatus(string $payment_status): static
+    public function setPaymentStatus(string $paymentStatus): static
     {
-        $this->payment_status = $payment_status;
+        $this->paymentStatus = $paymentStatus;
 
         return $this;
     }
 
     public function getOrderStatus(): ?string
     {
-        return $this->order_status;
+        return $this->orderStatus;
     }
 
-    public function setOrderStatus(string $order_status): static
+    public function setOrderStatus(string $orderStatus): static
     {
-        $this->order_status = $order_status;
+        $this->orderStatus = $orderStatus;
 
         return $this;
     }
 
     public function getCreatedAt(): ?DateTime
     {
-        return $this->created_at;
+        return $this->createdAt;
     }
 
     public function setCreatedAt(DateTime $createdAt): static
     {
-        $this->created_at = $createdAt;
+        $this->createdAt = $createdAt;
 
         return $this;
     }
 
     public function getUpdatedAt(): ?DateTime
     {
-        return $this->updated_at;
+        return $this->updatedAt;
     }
 
     public function setUpdatedAt(?DateTime $updatedAt): static
     {
-        $this->updated_at = $updatedAt;
+        $this->updatedAt = $updatedAt;
 
         return $this;
     }

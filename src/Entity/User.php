@@ -6,6 +6,7 @@ use DateTime;
 use Symfony\Component\Uid\Uuid;
 use Doctrine\ORM\Mapping as ORM;
 use App\Repository\UserRepository;
+use Doctrine\Common\Collections\Collection;
 
 #[ORM\Entity(repositoryClass: UserRepository::class)]
 #[ORM\Table(name: '`users`')]
@@ -33,26 +34,25 @@ class User
     private ?MediaLibrary $picture = NULL;
 
     #[ORM\Column(name: 'created_at', type: 'datetimetz', nullable: false, options: ['default' => 'CURRENT_TIMESTAMP'])]
-    private ?DateTime $created_at = NULL;
+    private ?DateTime $createdAt = NULL;
 
     #[ORM\Column(name: 'updated_at', type: 'datetimetz', nullable: true)]
-    private ?DateTime $updated_at = NULL;
+    private ?DateTime $updatedAt = NULL;
 
     #[ORM\Column(name: 'is_deleted', type: 'boolean', nullable: true, options: ['default' => false])]
-    private ?Bool $is_deleted = false;
+    private ?Bool $isDeleted = false;
 
     #[ORM\Column(name: 'deleted_at', type: 'datetimetz', nullable: true)]
-    private ?DateTime $deleted_at = NULL;
+    private ?DateTime $deletedAt = NULL;
 
-    #[ORM\OneToOne(inversedBy: "shops", targetEntity: Shop::class)]
-    #[ORM\JoinColumn(name: 'shop_id', referencedColumnName: 'uid', nullable: true)]
-    private ?Shop $shop = NULL;
+    #[ORM\OneToMany(mappedBy: 'user', targetEntity: UserShopRelation::class)]
+    private Collection $shops;
 
     #[ORM\OneToOne(mappedBy: 'users', targetEntity: UserDetail::class)]
-    private ?UserDetail $user_detail = NULL;
+    private ?UserDetail $userDetail = NULL;
 
     #[ORM\OneToMany(mappedBy: 'users', targetEntity: UserMeta::class)]
-    private ?UserMeta $user_meta = NULL;
+    private ?UserMeta $userMeta = NULL;
 
     public function getId(): ?int
     {
@@ -114,72 +114,65 @@ class User
         return $this;
     }
 
-    public function getShop(): ?Shop
+    public function getShop(): ?Collection
     {
-        return $this->shop;
-    }
-
-    public function setShop(Shop $shop): static
-    {
-        $this->shop = $shop;
-
-        return $this;
+        return $this->shops;
     }
 
     public function getUserDetail(): ?UserDetail
     {
-        return $this->user_detail;
+        return $this->userDetail;
     }
 
     public function getUserMeta(): ?UserMeta
     {
-        return $this->user_meta;
+        return $this->userMeta;
     }
 
     public function getCreatedAt(): ?DateTime
     {
-        return $this->created_at;
+        return $this->createdAt;
     }
 
     public function setCreatedAt(DateTime $createdAt): static
     {
-        $this->created_at = $createdAt;
+        $this->createdAt = $createdAt;
 
         return $this;
     }
 
     public function getUpdatedAt(): ?DateTime
     {
-        return $this->updated_at;
+        return $this->updatedAt;
     }
 
     public function setUpdatedAt(?DateTime $updatedAt): static
     {
-        $this->updated_at = $updatedAt;
+        $this->updatedAt = $updatedAt;
 
         return $this;
     }
 
     public function getIsDeleted(): ?Bool
     {
-        return $this->is_deleted;
+        return $this->isDeleted;
     }
 
     public function setIsDeleted(Bool $isDeleted): static
     {
-        $this->is_deleted = $isDeleted;
+        $this->isDeleted = $isDeleted;
 
         return $this;
     }
 
     public function getDeletedAt(): ?DateTime
     {
-        return $this->deleted_at;
+        return $this->deletedAt;
     }
 
     public function setDeletedAt(?DateTime $deletedAt): static
     {
-        $this->deleted_at = $deletedAt;
+        $this->deletedAt = $deletedAt;
 
         return $this;
     }

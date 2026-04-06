@@ -18,20 +18,20 @@ class BankAccount
     private ?Uuid $uid = null;
 
     #[ORM\Column(name: 'account_name', type: 'string', length: 255, nullable: false)]
-    private ?string $account_name = null;
+    private ?string $accountName = null;
 
     #[ORM\Column(name: 'account_number', type: 'string', length: 255, nullable: false)]
-    private ?string $account_number = null;
+    private ?string $accountNumber = null;
 
     #[ORM\Column(name: 'bank_name', type: 'string', length: 255, nullable: false)]
-    private ?string $bank_name = null;
+    private ?string $bankName = null;
 
     #[ORM\Column(name: 'bank_code', type: 'string', length: 50, nullable: false)]
-    private ?string $bank_code = null;
+    private ?string $bankCode = null;
 
     #[ORM\OneToOne(inversedBy: "media_libraries", targetEntity: EWalletAccount::class)]
     #[ORM\JoinColumn(name: 'static_qris_image_id', referencedColumnName: 'uid', nullable: true)]
-    private ?MediaLibrary $static_qris_image = NULL;
+    private ?MediaLibrary $staticQrisImage = NULL;
 
     #[ORM\OneToOne(inversedBy: 'shops', targetEntity: Shop::class)]
     #[ORM\JoinColumn(name: 'shop_id', referencedColumnName: 'uid', nullable: false)]
@@ -56,60 +56,60 @@ class BankAccount
 
     public function getAccountName(): ?string
     {
-        return $this->account_name;
+        return $this->accountName;
     }
 
-    public function setAccountName(string $account_name): static
+    public function setAccountName(string $accountName): static
     {
-        $this->account_name = $account_name;
+        $this->accountName = $accountName;
 
         return $this;
     }
 
     public function getAccountNumber(): ?string
     {
-        return $this->account_number;
+        return $this->accountNumber;
     }
 
-    public function setAccountNumber(string $account_number): static
+    public function setAccountNumber(string $accountNumber): static
     {
-        $this->account_number = $account_number;
+        $this->accountNumber = $accountNumber;
 
         return $this;
     }
 
     public function getBankName(): ?string
     {
-        return $this->bank_name;
+        return $this->bankName;
     }
 
-    public function setBankName(string $bank_name): static
+    public function setBankName(string $bankName): static
     {
-        $this->bank_name = $bank_name;
+        $this->bankName = $bankName;
 
         return $this;
     }
 
     public function getBankCode(): ?string
     {
-        return $this->bank_code;
+        return $this->bankCode;
     }
 
-    public function setBankCode(string $bank_code): static
+    public function setBankCode(string $bankCode): static
     {
-        $this->bank_code = $bank_code;
+        $this->bankCode = $bankCode;
 
         return $this;
     }
 
     public function getStaticQrisImage(): ?MediaLibrary
     {
-        return $this->static_qris_image;
+        return $this->staticQrisImage;
     }
 
-    public function setStaticQrisImage(MediaLibrary $static_qris_image): static
+    public function setStaticQrisImage(MediaLibrary $staticQrisImage): static
     {
-        $this->static_qris_image = $static_qris_image;
+        $this->staticQrisImage = $staticQrisImage;
 
         return $this;
     }

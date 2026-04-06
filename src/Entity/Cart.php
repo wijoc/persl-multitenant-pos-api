@@ -16,10 +16,7 @@ class Cart
     private ?int $id = null;
 
     #[ORM\Column(name: 'session_id', type: 'string', length: 255, nullable: false)]
-    private ?string $session_id = null;
-
-    // #[ORM\Column(name: 'product_id', type: 'uuid', nullable: false)]
-    // private ?Uuid $product_id = null;
+    private ?string $sessionId = null;
 
     #[ORM\OneToOne(inversedBy: 'products', targetEntity: Product::class)]
     #[ORM\JoinColumn(name: 'product_id', referencedColumnName: 'uid', nullable: false)]
@@ -38,12 +35,12 @@ class Cart
 
     public function getSessionId(): ?string
     {
-        return $this->session_id;
+        return $this->sessionId;
     }
 
-    public function setSessionId(string $session_id): static
+    public function setSessionId(string $sessionId): static
     {
-        $this->session_id = $session_id;
+        $this->sessionId = $sessionId;
 
         return $this;
     }

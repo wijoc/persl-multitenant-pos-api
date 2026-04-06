@@ -34,31 +34,28 @@ class Shop
     private ?User $owner = null;
 
     #[ORM\Column(name: 'province_code', type: 'string', length: 255, nullable: false)]
-    private ?String $province_code = null;
+    private ?String $provinceCode = null;
 
     #[ORM\Column(name: 'province_name', type: 'string', length: 255, nullable: false)]
-    private ?String $province_name = null;
+    private ?String $provinceName = null;
 
     #[ORM\Column(name: 'city_code', type: 'string', length: 255, nullable: false)]
-    private ?String $city_code = null;
+    private ?String $cityCode = null;
 
     #[ORM\Column(name: 'city_name', type: 'string', length: 255, nullable: false)]
-    private ?String $city_name = null;
+    private ?String $cityName = null;
 
     #[ORM\Column(type: Types::TEXT, nullable: true)]
     private ?string $description = null;
 
     #[ORM\Column(name: 'created_at', type: 'datetimetz', nullable: false, options: ['default' => 'CURRENT_TIMESTAMP'])]
-    private ?DateTime $created_at = NULL;
+    private ?DateTime $createdAt = NULL;
 
     #[ORM\Column(name: 'updated_at', type: 'datetimetz', nullable: true)]
-    private ?DateTime $updated_at = NULL;
-
-    #[ORM\Column(name: 'is_deleted', type: 'boolean', nullable: true, options: ['default' => false])]
-    private ?Bool $is_deleted = false;
+    private ?DateTime $updatedAt = NULL;
 
     #[ORM\Column(name: 'deleted_at', type: 'datetimetz', nullable: true)]
-    private ?DateTime $deleted_at = NULL;
+    private ?DateTime $deletedAt = NULL;
 
     public function getId(): ?int
     {
@@ -127,48 +124,48 @@ class Shop
 
     public function getProvinceCode(): ?string
     {
-        return $this->province_code;
+        return $this->provinceCode;
     }
 
     public function setProvinceCode(String $provinceCode): static
     {
-        $this->province_code = $provinceCode;
+        $this->provinceCode = $provinceCode;
 
         return $this;
     }
 
     public function getProvinceName(): ?string
     {
-        return $this->province_name;
+        return $this->provinceName;
     }
 
     public function setProvinceName(String $provinceName): static
     {
-        $this->province_name = $provinceName;
+        $this->provinceName = $provinceName;
 
         return $this;
     }
 
     public function getCityCode(): ?string
     {
-        return $this->city_code;
+        return $this->cityCode;
     }
 
     public function setCityCode(String $cityCode): static
     {
-        $this->city_code = $cityCode;
+        $this->cityCode = $cityCode;
 
         return $this;
     }
 
     public function getCityName(): ?string
     {
-        return $this->city_name;
+        return $this->cityName;
     }
 
     public function setCityName(String $cityName): static
     {
-        $this->city_name = $cityName;
+        $this->cityName = $cityName;
 
         return $this;
     }
@@ -187,48 +184,36 @@ class Shop
 
     public function getCreatedAt(): ?DateTime
     {
-        return $this->created_at;
+        return $this->createdAt;
     }
 
     public function setCreatedAt(DateTime $createdAt): static
     {
-        $this->created_at = $createdAt;
+        $this->createdAt = $createdAt;
 
         return $this;
     }
 
     public function getUpdatedAt(): ?DateTime
     {
-        return $this->updated_at;
+        return $this->updatedAt;
     }
 
     public function setUpdatedAt(?DateTime $updatedAt): static
     {
-        $this->updated_at = $updatedAt;
-
-        return $this;
-    }
-
-    public function getIsDeleted(): ?Bool
-    {
-        return $this->is_deleted;
-    }
-
-    public function setIsDeleted(Bool $isDeleted): static
-    {
-        $this->is_deleted = $isDeleted;
+        $this->updatedAt = $updatedAt;
 
         return $this;
     }
 
     public function getDeletedAt(): ?DateTime
     {
-        return $this->deleted_at;
+        return $this->deletedAt;
     }
 
     public function setDeletedAt(?DateTime $deletedAt): static
     {
-        $this->deleted_at = $deletedAt;
+        $this->deletedAt = $deletedAt;
 
         return $this;
     }

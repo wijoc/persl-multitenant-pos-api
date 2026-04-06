@@ -18,14 +18,15 @@ class OrderInvoice
     #[ORM\Column(type: 'uuid')]
     private ?Uuid $uuid = null;
 
-    #[ORM\Column(type: 'uuid')]
-    private ?Uuid $order_id = null;
+    #[ORM\ManyToOne(inversedBy: 'orders', targetEntity: Order::class)]
+    #[ORM\JoinColumn(name: 'order_id', referencedColumnName: 'uid', nullable: false)]
+    private ?Order $order = null;
 
     #[ORM\Column(type: Types::DECIMAL, precision: 10, scale: 2)]
-    private ?string $invoiced_price = null;
+    private ?string $invoicedPrice = null;
 
     #[ORM\Column]
-    private ?\DateTime $due_date = null;
+    private ?\DateTime $dueDate = null;
 
     public function getId(): ?int
     {
@@ -44,38 +45,38 @@ class OrderInvoice
         return $this;
     }
 
-    public function getOrderId(): ?Uuid
+    public function getOrder(): ?Order
     {
-        return $this->order_id;
+        return $this->order;
     }
 
-    public function setOrderId(Uuid $order_id): static
+    public function setOrder(Order $order): static
     {
-        $this->order_id = $order_id;
+        $this->order = $order;
 
         return $this;
     }
 
     public function getInvoicedPrice(): ?string
     {
-        return $this->invoiced_price;
+        return $this->invoicedPrice;
     }
 
-    public function setInvoicedPrice(string $invoiced_price): static
+    public function setInvoicedPrice(string $invoicedPrice): static
     {
-        $this->invoiced_price = $invoiced_price;
+        $this->invoicedPrice = $invoicedPrice;
 
         return $this;
     }
 
     public function getDueDate(): ?\DateTime
     {
-        return $this->due_date;
+        return $this->dueDate;
     }
 
-    public function setDueDate(\DateTime $due_date): static
+    public function setDueDate(\DateTime $dueDate): static
     {
-        $this->due_date = $due_date;
+        $this->dueDate = $dueDate;
 
         return $this;
     }

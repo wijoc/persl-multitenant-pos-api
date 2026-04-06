@@ -33,16 +33,13 @@ class ProductAttribute
     private ?Shop $shop = null;
 
     #[ORM\Column(name: 'created_at', type: 'datetimetz', nullable: false, options: ['default' => 'CURRENT_TIMESTAMP'])]
-    private ?DateTime $created_at = NULL;
+    private ?DateTime $createdAt = NULL;
 
     #[ORM\Column(name: 'updated_at', type: 'datetimetz', nullable: true)]
-    private ?DateTime $updated_at = NULL;
-
-    #[ORM\Column(name: 'is_deleted', type: 'boolean', nullable: true, options: ['default' => false])]
-    private ?Bool $is_deleted = false;
+    private ?DateTime $updatedAt = NULL;
 
     #[ORM\Column(name: 'deleted_at', type: 'datetimetz', nullable: true)]
-    private ?DateTime $deleted_at = NULL;
+    private ?DateTime $deletedAt = NULL;
 
     public function getId(): ?int
     {
@@ -111,48 +108,36 @@ class ProductAttribute
 
     public function getCreatedAt(): ?DateTime
     {
-        return $this->created_at;
+        return $this->createdAt;
     }
 
     public function setCreatedAt(DateTime $createdAt): static
     {
-        $this->created_at = $createdAt;
+        $this->createdAt = $createdAt;
 
         return $this;
     }
 
     public function getUpdatedAt(): ?DateTime
     {
-        return $this->updated_at;
+        return $this->updatedAt;
     }
 
     public function setUpdatedAt(?DateTime $updatedAt): static
     {
-        $this->updated_at = $updatedAt;
-
-        return $this;
-    }
-
-    public function getIsDeleted(): ?Bool
-    {
-        return $this->is_deleted;
-    }
-
-    public function setIsDeleted(Bool $isDeleted): static
-    {
-        $this->is_deleted = $isDeleted;
+        $this->updatedAt = $updatedAt;
 
         return $this;
     }
 
     public function getDeletedAt(): ?DateTime
     {
-        return $this->deleted_at;
+        return $this->deletedAt;
     }
 
     public function setDeletedAt(?DateTime $deletedAt): static
     {
-        $this->deleted_at = $deletedAt;
+        $this->deletedAt = $deletedAt;
 
         return $this;
     }

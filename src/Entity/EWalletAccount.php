@@ -19,7 +19,7 @@ class EWalletAccount
     private ?Uuid $uid = null;
 
     #[ORM\Column(name: 'account_name', type: 'string', length: 255, nullable: false)]
-    private ?string $account_name = null;
+    private ?string $accountName = null;
 
     #[ORM\Column(name: 'platform', type: 'string', length: 255, nullable: false, enumType:EWalletPlatformEnum::class, options: ['default' => EWalletPlatformEnum::OTHER])]
     private ?string $platform = null;
@@ -51,12 +51,12 @@ class EWalletAccount
 
     public function getAccountName(): ?string
     {
-        return $this->account_name;
+        return $this->accountName;
     }
 
-    public function setAccountName(string $account_name): static
+    public function setAccountName(string $accountName): static
     {
-        $this->account_name = $account_name;
+        $this->accountName = $accountName;
 
         return $this;
     }

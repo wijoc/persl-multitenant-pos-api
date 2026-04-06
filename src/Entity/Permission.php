@@ -25,7 +25,7 @@ class Permission
     private ?string $description = null;
 
     #[ORM\Column(name: 'only_superadmin_grant', type: 'boolean', nullable: true, options: ['default' => false])]
-    private ?bool $only_superadmin_grant = false;
+    private ?bool $onlySuperadminGrant = false;
 
     public function getId(): ?int
     {
@@ -70,12 +70,12 @@ class Permission
 
     public function isOnlySuperadminGrant(): ?bool
     {
-        return $this->only_superadmin_grant;
+        return $this->onlySuperadminGrant;
     }
 
-    public function setOnlySuperadminGrant(?bool $only_superadmin_grant): static
+    public function setOnlySuperadminGrant(?bool $onlySuperadminGrant): static
     {
-        $this->only_superadmin_grant = $only_superadmin_grant;
+        $this->onlySuperadminGrant = $onlySuperadminGrant;
 
         return $this;
     }

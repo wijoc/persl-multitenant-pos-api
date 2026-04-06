@@ -25,13 +25,13 @@ class MediaUsage
      * @var Uuid|null
      */
     #[ORM\Column(name: 'resource_id', type: 'uuid', nullable: false, unique: true)]
-    private ?Uuid $resource_id = null;
+    private ?Uuid $resourceId = null;
 
     #[ORM\Column(name: 'resource_type', type: 'string', length: 255, enumType: ResourceTypeEnum::class)]
-    private ?string $resource_type = null;
+    private ?string $resourceType = null;
 
     #[ORM\Column(name: 'media_id', type: 'uuid')]
-    private ?Uuid $media_id = null;
+    private ?Uuid $mediaId = null;
 
     #[ORM\Column(name: 'type', type: 'string', length: 255, enumType: UsageTypeEnum::class)]
     private ?string $type = null;
@@ -43,36 +43,36 @@ class MediaUsage
 
     public function getResourceId(): ?Uuid
     {
-        return $this->resource_id;
+        return $this->resourceId;
     }
 
-    public function setResourceId(Uuid $resource_id): static
+    public function setResourceId(Uuid $resourceId): static
     {
-        $this->resource_id = $resource_id;
+        $this->resourceId = $resourceId;
 
         return $this;
     }
 
     public function getResourceType(): ?string
     {
-        return $this->resource_type;
+        return $this->resourceType;
     }
 
-    public function setResourceType(string $resource_type): static
+    public function setResourceType(string $resourceType): static
     {
-        $this->resource_type = $resource_type;
+        $this->resourceType = $resourceType;
 
         return $this;
     }
 
     public function getMediaId(): ?Uuid
     {
-        return $this->media_id;
+        return $this->mediaId;
     }
 
-    public function setMediaId(Uuid $media_id): static
+    public function setMediaId(Uuid $mediaId): static
     {
-        $this->media_id = $media_id;
+        $this->mediaId = $mediaId;
 
         return $this;
     }

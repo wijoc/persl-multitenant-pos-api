@@ -28,25 +28,22 @@ class OrderItem
     private ?Product $product = null;
 
     #[ORM\Column(name: 'product_price', type: Types::DECIMAL, precision: 10, scale: 2, nullable: true, options: ['default' => 0])]
-    private ?string $product_price = null;
+    private ?string $productPrice = null;
 
     #[ORM\Column(name: 'product_detail_history', type: 'json', nullable: true)]
-    private ?array $product_detail_history = null;
+    private ?array $productDetailHistory = null;
 
     #[ORM\Column(name: 'quantity', type: 'integer', nullable: false)]
     private ?int $quantity = null;
 
     #[ORM\Column(name: 'item_note', type: Types::TEXT, nullable: true)]
-    private ?string $item_note = null;
+    private ?string $itemNote = null;
 
     #[ORM\Column(name: 'item_meta', type: 'json', nullable: true)]
-    private ?array $item_meta = null;
-
-    #[ORM\Column(name: 'is_deleted', type: 'boolean', nullable: true, options: ['default' => false])]
-    private ?Bool $is_deleted = false;
+    private ?array $itemMeta = null;
 
     #[ORM\Column(name: 'deleted_at', type: 'datetimetz', nullable: true)]
-    private ?DateTime $deleted_at = NULL;
+    private ?DateTime $deletedAt = NULL;
 
     public function getId(): ?int
     {
@@ -91,24 +88,24 @@ class OrderItem
 
     public function getProductPrice(): ?string
     {
-        return $this->product_price;
+        return $this->productPrice;
     }
 
-    public function setProductPrice(string $product_price): static
+    public function setProductPrice(string $productPrice): static
     {
-        $this->product_price = $product_price;
+        $this->productPrice = $productPrice;
 
         return $this;
     }
 
     public function getProductDetailHistory(): ?array
     {
-        return $this->product_detail_history;
+        return $this->productDetailHistory;
     }
 
-    public function setProductDetailHistory(?array $product_detail_history): static
+    public function setProductDetailHistory(?array $productDetailHistory): static
     {
-        $this->product_detail_history = $product_detail_history;
+        $this->productDetailHistory = $productDetailHistory;
 
         return $this;
     }
@@ -127,48 +124,36 @@ class OrderItem
 
     public function getItemNote(): ?string
     {
-        return $this->item_note;
+        return $this->itemNote;
     }
 
-    public function setItemNote(?string $item_note): static
+    public function setItemNote(?string $itemNote): static
     {
-        $this->item_note = $item_note;
+        $this->itemNote = $itemNote;
 
         return $this;
     }
 
     public function getItemMeta(): ?array
     {
-        return $this->item_meta;
+        return $this->itemMeta;
     }
 
-    public function setItemMeta(?array $item_meta): static
+    public function setItemMeta(?array $itemMeta): static
     {
-        $this->item_meta = $item_meta;
-
-        return $this;
-    }
-
-    public function getIsDeleted(): ?Bool
-    {
-        return $this->is_deleted;
-    }
-
-    public function setIsDeleted(Bool $isDeleted): static
-    {
-        $this->is_deleted = $isDeleted;
+        $this->itemMeta = $itemMeta;
 
         return $this;
     }
 
     public function getDeletedAt(): ?DateTime
     {
-        return $this->deleted_at;
+        return $this->deletedAt;
     }
 
     public function setDeletedAt(?DateTime $deletedAt): static
     {
-        $this->deleted_at = $deletedAt;
+        $this->deletedAt = $deletedAt;
 
         return $this;
     }
