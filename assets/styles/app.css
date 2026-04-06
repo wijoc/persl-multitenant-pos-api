@@ -1,14 +1,41 @@
-/* @tailwind base;
-@tailwind components;
-@tailwind utilities; */
 @import "tailwindcss";
+@import "./font.css";
+@import "./token.css";
+@import "./components.css" layer(components);
+@source not "../../public";
+
+@custom-variant dark (&:is(.dark *));
 
 @layer base {
-    body {
-        @apply bg-gray-200;
-    }
-}
+  body {
+    @apply bg-background text-foreground font-sans;
+  }
 
-.btn {
-  @apply px-4 py-2 bg-red-500 text-white rounded hover:bg-blue-600;
+  html {
+    font-size: var(--font-size);
+  }
+
+  h1 {
+    font-size: var(--text-2xl);
+    font-weight: 700;
+    line-height: 1.5;
+  }
+
+  h2 {
+    font-size: var(--text-xl);
+    font-weight: 600;
+    line-height: 1.5;
+  }
+
+  h3 {
+    font-size: var(--text-lg);
+    font-weight: 600;
+    line-height: 1.5;
+  }
+
+  h4 {
+    font-size: var(--text-base);
+    font-weight: 600;
+    line-height: 1.5;
+  }
 }

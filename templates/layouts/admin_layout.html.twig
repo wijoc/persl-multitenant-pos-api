@@ -7,23 +7,31 @@
         {% block stylesheets %}
             {{ encore_entry_link_tags('app') }}
             {{ encore_entry_script_tags('app') }}
+
+            {# FontAwesome CDN #}
+            <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+
+            {# Boxicons CDN #}
+            <script src="https://cdnjs.cloudflare.com/ajax/libs/boxicons/2.1.0/dist/boxicons.js" integrity="sha512-Dm5UxqUSgNd93XG7eseoOrScyM1BVs65GrwmavP0D0DujOA8mjiBfyj71wmI2VQZKnnZQsSWWsxDKNiQIqk8sQ==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
         {% endblock %}
 
         {% block javascripts %}
         {% endblock %}
+
 </head>
-<body class="bg-grey-100 w-screen h-screen overflow-hidden">
-    <nav class="bg-white flex justify-end items-center px-2 py-1">
-        {% include 'admin/partials/navbar.html.twig' %}
-    </nav>
+<body>
+    <div class="admin-shell">
+        <div class="admin-sidebar">
+            {% include 'admin/partials/sidebar.html.twig' %}
+        </div>
 
-    <div class="flex gap-1">
-        {% include 'admin/partials/sidebar.html.twig' %}
+        <main class="admin-main">
+            {% include 'admin/partials/navbar.html.twig' %}
 
-        <main class="">
-            {% block admin_content %}{% endblock %}
+            <div class="admin-content">
+                {% block admin_content %}{% endblock %}
+            </div>
         </main>
     </div>
-
 </body>
 </html>
